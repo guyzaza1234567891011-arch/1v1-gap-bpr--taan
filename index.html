@@ -160,8 +160,8 @@ body.touch .desk{display:none}
     <div class="btns4">
       <button class="tb sp" data-a="special">พิเศษ</button>
       <button class="tb ul" data-a="ult">ULT</button>
-      <button class="tb pu" data-a="punch">ต่อย</button>
-      <button class="tb ki" data-a="kick">เตะ</button>
+      <button class="tb pu" data-a="b1">1</button><button class="tb pu" data-a="b2">2</button>
+      <button class="tb ki" data-a="b3">3</button><button class="tb ki" data-a="b4">4</button>
       <button class="tb da" data-a="dash">DASH</button>
     </div>
   </div>
@@ -170,8 +170,8 @@ body.touch .desk{display:none}
     <div class="btns4">
       <button class="tb ul" data-a="ult">ULT</button>
       <button class="tb sp" data-a="special">พิเศษ</button>
-      <button class="tb ki" data-a="kick">เตะ</button>
-      <button class="tb pu" data-a="punch">ต่อย</button>
+      <button class="tb ki" data-a="b3">3</button><button class="tb ki" data-a="b4">4</button>
+      <button class="tb pu" data-a="b1">1</button><button class="tb pu" data-a="b2">2</button>
       <button class="tb da" data-a="dash">DASH</button>
     </div>
   </div>
@@ -193,11 +193,13 @@ body.touch .desk{display:none}
   <table class="ctl desk">
     <tr><th></th><th>P1</th><th>P2</th></tr>
     <tr><td>เดิน / กระโดด</td><td>A D / W</td><td>← → / ↑</td></tr>
-    <tr><td>Dash</td><td>E</td><td>Shift ขวา / Num4</td></tr>
-    <tr><td>ต่อย / เตะ / พิเศษ</td><td>F / G / H</td><td>, / . / /</td></tr>
+    <tr><td>Dash</td><td>E</td><td>Shift ขวา / Num6</td></tr>
+    <tr><td>หมัด 1 / 2</td><td>F / G</td><td>, / .</td></tr>
+    <tr><td>เตะ 3 / 4</td><td>V / B</td><td>K / L</td></tr>
+    <tr><td>พิเศษ</td><td>H</td><td>/</td></tr>
     <tr><td>ULTIMATE</td><td>R</td><td>M / Num0</td></tr>
   </table>
-  <p class="tip">บล็อก: เดินถอยหลัง • Perfect Block: กดถอยหลังก่อนโดนนิดเดียว<br>Dash อมตะชั่วครู่และทะลุคู่ต่อสู้ได้ • ชนะ 2 ใน 3 ยก</p>
+  <p class="tip">1+2 หมัดคู่ • 1+3 หรือ 2+4 จับทุ่ม (บล็อกไม่ได้)<br>f/b/d/df + ปุ่มโจมตี = ท่าต่างกัน • u/uf แล้วกดโจมตี = ท่ากลางอากาศ<br>บล็อก: เดินถอยหลัง • Perfect Block: กดถอยหลังก่อนโดนนิดเดียว<br>Dash อมตะชั่วครู่และทะลุคู่ต่อสู้ได้ • ชนะ 2 ใน 3 ยก</p>
 </div></div>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -462,6 +464,41 @@ const P={
   spinkick:{lsX:-1.0,lsZ:.6,leX:-1.2,rsX:-.4,rsZ:-.9,reX:-.5,lkX:.15,rhX:-.3,rhZ:-1.45,rkX:.05,torsoZ:.5}
 };
 P.dash={...LEGS,...GUARD,hipY:-.2,torsoX:.5,headX:-.3,lhX:-.9,lkX:1.0,rhX:.7,rkX:.5};
+// ท่าต่อย/เตะ: ชื่อ = ทิศ+ปุ่ม (2 และ 4 แบบไม่กดทิศใช้ท่าประจำตัว)
+const WIND={
+  wl:{torsoY:.35,lsX:-.3,leX:-2.4}, wr:{torsoY:-.6,rsX:-.2,reX:-2.4},
+  wkl:{lhX:-1.1,lkX:1.8,torsoX:-.1}, wkr:{rhX:-1.2,rkX:1.9,torsoX:-.1},
+  wlow:{hipY:-.35,torsoX:.4,lhX:-.8,lkX:1.2,rhX:.3,rkX:1.0}, wspin:{spin:-.7,rhX:-.6,rkX:1.5,torsoY:-.4},
+  wup:{hipY:-.3,torsoX:.35,rsX:.2,reX:-1.7,lhX:-.7,lkX:1.0,rkX:.8}
+};
+const ARM={
+  '1':['wl',{lsX:-1.6,leX:-.05,torsoY:-.45,headY:.3}],
+  f1:['wr',{rsX:-1.5,rsZ:-.5,reX:-2.4,torsoY:.8,torsoX:.3}],
+  f2:['wr',{rsX:-2.3,rsZ:.3,reX:-.45,torsoY:.6,torsoX:.45}],
+  b1:['wl',{lsX:-1.5,lsZ:-1.0,leX:-.15,spin:-.7,torsoY:-.5}],
+  b2:['wr',{rsX:-1.5,rsZ:1.0,reX:-.1,spin:.9,torsoY:.5}],
+  d1:['wlow',{hipY:-.4,torsoX:.5,lsX:-.9,leX:-.05,lhX:-.8,lkX:1.2,rhX:.3,rkX:1.0}],
+  d2:['wlow',{hipY:-.45,torsoX:.6,torsoY:.5,rsX:-.85,reX:-.05,lhX:-.9,lkX:1.3,rhX:.4,rkX:1.0}],
+  df1:['wl',{lsX:-1.55,lsZ:-.6,leX:-1.5,torsoY:-.9,torsoX:.15}],
+  df2:['wup',{rsX:-2.6,reX:-1.3,torsoY:.5,torsoX:-.25,hipY:.06}],
+  '12':['wup',{lsX:-1.55,leX:-.05,rsX:-1.55,reX:-.05,torsoX:.35}]
+};
+const LEG={
+  '3':['wkl',{lhX:-1.3,lkX:.05,rhX:.2,torsoX:-.25,torsoY:-.2}],
+  f3:['wkl',{lhX:-1.65,lkX:.02,rhX:.3,rkX:.2,torsoX:-.5}],
+  f4:['wkr',{rhX:-2.5,rkX:.05,torsoX:-.3,hipY:.04}],
+  b3:['wspin',{spin:1.4,rhZ:-1.3,rhX:-.4,rkX:.05,torsoZ:.55,torsoY:-.3}],
+  b4:['wspin',{spin:2.6,rhX:1.3,rkX:.1,torsoX:.75,lkX:.2}],
+  d3:['wlow',{hipY:-.4,lhX:-1.0,lkX:.1,rhX:.3,rkX:1.2,torsoX:.2}],
+  d4:['wlow',{hipY:-.55,spin:1.7,rhX:-1.0,rhZ:-.8,rkX:.05,lhX:-1.1,lkX:1.9,torsoX:.3}],
+  df3:['wkl',{lhX:-1.7,lkX:2.3,rhX:.25,torsoX:-.2}],
+  df4:['wkr',{rhX:-1.7,rhZ:-.9,rkX:.05,spin:.6,torsoZ:.5,torsoX:-.3}]
+};
+for(const [c,G] of [['s',GUARD],['b',BGUARD]]){
+  for(const k in WIND)P[c+'_'+k]={...LEGS,...G,...WIND[k]};
+  for(const k in ARM)P[c+'_m'+k]={...LEGS,...G,...ARM[k][1]};
+  for(const k in LEG)P[c+'_m'+k]={...G,...LEG[k][1]};
+}
 const skills_dash={dur:.22,iframe:.22,speed:11,cd:.7};
 const MAXHP=200,PARRY=.16;
 const MOVES={
@@ -494,15 +531,34 @@ class Fighter{
   }
   idlePose(){return this.kind==='boxer'?P.b_idle:P.idle;}
   reset(x){
-    Object.assign(this,{x,y:0,vx:0,vy:0,hp:MAXHP,hpTrail:MAXHP,dashCd:0,dashDir:1,backT:0,backOff:1,parryOK:false,state:'idle',stateT:0,t:Math.random()*5,atk:null,stun:0,invuln:0,
+    Object.assign(this,{x,y:0,vx:0,vy:0,hp:MAXHP,hpTrail:MAXHP,dashCd:0,dashDir:1,backT:0,backOff:1,parryOK:false,buf:'',bufT:0,state:'idle',stateT:0,t:Math.random()*5,atk:null,stun:0,invuln:0,
       facing:this.idx?-1:1,walkPhase:0,ultPose:null,animK:22,spinOverride:null,_k:22});
     this.cur={...this.idlePose()};
   }
   setShirtName(n){if(!this.shirtTex)return;const c=this.shirtTex.image;drawShirt(c.getContext('2d'),c.width,c.height,n);this.shirtTex.needsUpdate=true;}
   setState(s){if(this.state!==s){this.state=s;this.stateT=0;}}
-  startAttack(key){
-    this.atk={...this.moves[key],key,t:0};this.setState('attack');
-    if(key==='punch'||key==='kick') this.vx=this.facing*(key==='punch'?1.2:.6);
+  command(k,inp){
+    const P0=this.moves.punch,K=this.moves.kick;
+    if(k.length>1){
+      if((k.includes('1')&&k.includes('3'))||(k.includes('2')&&k.includes('4')))
+        return this.startAttack('punch',{throw:true,s:.18,a:.06,r:.35,dmg:22,range:.9,stun:.6,knock:3,knockdown:true,wind:'throwW',hit:'throw',lunge:1});
+      if(k.includes('1')&&k.includes('2'))
+        return this.startAttack('punch',{wind:this.kind[0]+'_wup',hit:this.kind[0]+'_m12',s:P0.s+.12,r:P0.r+.14,dmg:P0.dmg*2.2,range:1.35,stun:.5,knock:4.8,lunge:2});
+    }
+    const n=+k[0],key=n<3?'punch':'kick',base=n<3?P0:K,heavy=n%2===0;
+    const f=inp[this.facing>0?'right':'left'],b=inp[this.facing>0?'left':'right'],d=inp.down;
+    const m={s:base.s+(heavy?.03:-.015),r:base.r+(heavy?.04:-.02),dmg:base.dmg*(heavy?1.2:.85),lunge:key==='punch'?1.2:.6};
+    if(d&&f){Object.assign(m,{s:m.s+.06,r:m.r+.08,stun:.48});if(n===2)Object.assign(m,{knockdown:true,knock:3});}
+    else if(d){Object.assign(m,{low:true,hy:.4,dmg:m.dmg*.8,lunge:0});if(n===4)Object.assign(m,{knockdown:true,s:m.s+.07,r:m.r+.12});}
+    else if(f)Object.assign(m,{s:m.s+.05,dmg:m.dmg*1.15,range:base.range+.15,lunge:3.5});
+    else if(b)Object.assign(m,{s:m.s+.03,knock:base.knock+1.5,lunge:-2});
+    const v=(d&&f?'df':d?'d':f?'f':b?'b':'')+n,pose=(n<3?ARM:LEG)[v],c=this.kind[0];
+    if(pose){m.wind=c+'_'+pose[0];m.hit=c+'_m'+v;}
+    this.startAttack(key,m);
+  }
+  startAttack(key,mod){
+    this.atk={...this.moves[key],...mod,key,t:0};this.setState('attack');
+    if(this.atk.lunge!==undefined) this.vx=this.facing*this.atk.lunge;
   }
   updateAttack(dt,opp){
     const a=this.atk;a.t+=dt;
@@ -519,6 +575,7 @@ class Fighter{
     const grounded=this.y<=0,s=this.state;
     this.dashCd=Math.max(0,this.dashCd-dt);
     if(inp[this.facing>0?'left':'right']){if(!this.backT)this.parryOK=this.backOff>.2;this.backT+=dt;this.backOff=0;}else{this.backT=0;this.backOff+=dt;}
+    if(!['idle','walk','block','jump'].includes(s))this.buf='';
     if(s==='hit'||s==='blockstun'){this.stun-=dt;if(this.stun<=0&&grounded)this.setState('idle');}
     else if(s==='down'){this.stun-=dt;if(this.stun<=0&&grounded){this.setState('idle');this.invuln=.5;}}
     else if(s==='attack') this.updateAttack(dt,opp);
@@ -529,9 +586,12 @@ class Fighter{
       if(inp.ult&&grounded&&this.meter>=100&&game.phase==='fight'&&opp.state!=='ko'){startUlt(this,opp);return;}
       if(inp.dash&&grounded&&this.dashCd<=0){
         this.dashDir=(inp.right?1:0)-(inp.left?1:0)||this.facing;this.setState('dash');this.invuln=skills_dash.iframe;this.dashCd=skills_dash.cd;sfx('whoosh');
-      }else if(inp.punch||inp.kick||inp.special){
-        if(!grounded){if(inp.punch||inp.kick)this.startAttack('air');}
-        else this.startAttack(inp.punch?'punch':inp.kick?'kick':'special');
+      }else if(inp.special&&grounded){this.startAttack('special');
+      }else if(this.buf||inp.punch||inp.kick||inp.b1||inp.b2||inp.b3||inp.b4){
+        for(const n of '1234')if(inp['b'+n]&&!this.buf.includes(n))this.buf+=n;
+        if(inp.punch||inp.kick){this.buf+=(inp.punch?1:3)+(Math.random()<.5?1:0)+'';this.bufT=1;}
+        this.bufT+=dt;
+        if(this.buf.length>1||this.bufT>=.06){const k=this.buf;this.buf='';this.bufT=0;if(grounded)this.command(k,inp);else this.startAttack('air');}
       }else if(grounded){
         if(inp.up){this.vy=8.6;this.vx=((inp.right?1:0)-(inp.left?1:0))*3.4;this.setState('jump');this.y=.001;}
         else{const d=(inp.right?1:0)-(inp.left?1:0);this.vx=d*(d===this.facing?3.1:2.5);this.setState(!d?'idle':d===this.facing?'walk':'block');if(d)this.walkPhase+=dt*11;}
@@ -695,7 +755,8 @@ function tryHit(att,def,a){
   a.hitDone=true;applyHit(att,def,a.dmg,a,att.facing,def.x-att.facing*.2,hy);
 }
 function applyHit(att,def,dmg,a,dir,px,py){
-  const blocking=(def.state==='block'||def.state==='blockstun')&&def.y<=0&&def.facing===-dir;
+  let blocking=(def.state==='block'||def.state==='blockstun')&&def.y<=0&&def.facing===-dir;
+  if(a.throw){if(def.y>0)return;blocking=false;}
   if(blocking&&def.parryOK&&def.backT>0&&def.backT<=PARRY){
     def.parryOK=false;def.setState('idle');def.meter=Math.min(100,def.meter+15);
     if(!a.proj){att.setState('hit');att.stateT=0;att.stun=.55;att.vx=-dir*2.5;}
@@ -806,11 +867,11 @@ function updateCine(dt){
 }
 
 /* ---------------- Input: keyboard / gamepad ---------------- */
-const NOI={left:false,right:false,up:false,down:false,punch:false,kick:false,special:false,ult:false,dash:false};
+const NOI={left:false,right:false,up:false,down:false,punch:false,kick:false,b1:false,b2:false,b3:false,b4:false,special:false,ult:false,dash:false};
 const held=new Set(),pressed=new Set();
 const MAP=[
-  {left:['KeyA'],right:['KeyD'],up:['KeyW'],down:['KeyS'],punch:['KeyF'],kick:['KeyG'],special:['KeyH'],ult:['KeyR'],dash:['KeyE']},
-  {left:['ArrowLeft'],right:['ArrowRight'],up:['ArrowUp'],down:['ArrowDown'],punch:['Numpad1','Comma'],kick:['Numpad2','Period'],special:['Numpad3','Slash'],ult:['Numpad0','KeyM'],dash:['Numpad4','ShiftRight']}
+  {left:['KeyA'],right:['KeyD'],up:['KeyW'],down:['KeyS'],b1:['KeyF'],b2:['KeyG'],b3:['KeyV'],b4:['KeyB'],special:['KeyH'],ult:['KeyR'],dash:['KeyE']},
+  {left:['ArrowLeft'],right:['ArrowRight'],up:['ArrowUp'],down:['ArrowDown'],b1:['Numpad1','Comma'],b2:['Numpad2','Period'],b3:['Numpad4','KeyK'],b4:['Numpad5','KeyL'],special:['Numpad3','Slash'],ult:['Numpad0','KeyM'],dash:['Numpad6','ShiftRight']}
 ];
 const GAMEKEYS=new Set(MAP.flatMap(m=>Object.values(m).flat()));
 addEventListener('keydown',e=>{
@@ -851,17 +912,17 @@ let padsOK=!!navigator.getGamepads;
 function getPads(){if(padsOK){try{return navigator.getGamepads();}catch(_){padsOK=false;}}return [];}
 function readInput(i){
   const m=MAP[i],H=k=>m[k].some(c=>held.has(c)),Pr=k=>m[k].some(c=>pressed.has(c));
-  const inp={left:H('left'),right:H('right'),down:H('down'),up:Pr('up'),punch:Pr('punch'),kick:Pr('kick'),special:Pr('special'),ult:Pr('ult'),dash:Pr('dash')};
+  const inp={left:H('left'),right:H('right'),down:H('down'),up:Pr('up'),b1:Pr('b1'),b2:Pr('b2'),b3:Pr('b3'),b4:Pr('b4'),special:Pr('special'),ult:Pr('ult'),dash:Pr('dash')};
   const th=tHeld[i],tp=tPressed[i];
   inp.left||=!!th.left;inp.right||=!!th.right;inp.down||=!!th.down;
-  inp.up||=tp.has('up');inp.punch||=tp.has('punch');inp.kick||=tp.has('kick');inp.special||=tp.has('special');inp.ult||=tp.has('ult');inp.dash||=tp.has('dash');
+  inp.up||=tp.has('up');for(const k of ['b1','b2','b3','b4'])inp[k]||=tp.has(k);inp.special||=tp.has('special');inp.ult||=tp.has('ult');inp.dash||=tp.has('dash');
   const gp=getPads()[i];
   if(gp){
     const prev=gpPrev[i],b=n=>!!(gp.buttons[n]&&gp.buttons[n].pressed),e=n=>b(n)&&!prev[n];
     const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
     inp.left||=ax<-.4||b(14);inp.right||=ax>.4||b(15);inp.down||=ay>.55||b(13);
     const upNow=ay<-.6||b(12);if(upNow&&!prev.up)inp.up=true;prev.up=upNow;
-    inp.punch||=e(2);inp.kick||=e(0);inp.special||=e(1);inp.ult||=e(3)||e(5);inp.dash||=e(4);
+    inp.b1||=e(2);inp.b2||=e(3);inp.b3||=e(0);inp.b4||=e(1);inp.special||=e(5);inp.ult||=e(7);inp.dash||=e(4);
     for(let n=0;n<16;n++)prev[n]=b(n);
   }
   return inp;
@@ -905,7 +966,8 @@ function aiInput(me,op,dt){
   else if(dist>1.5){
     if(Math.random()<L.aggr*.2&&(me.kind==='student'?dist>3:dist>2&&dist<3.2))inp.special=true;
     else{ai.dir=fwd;ai.hold=.3;inp[fwd]=true;}
-  }else if(Math.random()<L.aggr)inp[Math.random()<.6?'punch':'kick']=true;
+  }else if(op.state==='block'&&dist<.9&&Math.random()<L.aggr*.5)inp.b1=inp.b3=true;
+  else if(Math.random()<L.aggr)inp[Math.random()<.6?'punch':'kick']=true;
   else{ai.dir=back;ai.hold=.25;inp[back]=true;}
   return inp;
 }
