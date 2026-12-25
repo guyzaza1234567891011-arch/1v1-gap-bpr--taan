@@ -19,13 +19,15 @@ canvas{display:block}
 .side{flex:1;max-width:560px}
 .name{font-weight:900;font-size:22px;letter-spacing:1px;text-shadow:0 2px 4px #000;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .right .name{text-align:right}
-.hp{position:relative;height:26px;background:#3a0b0b;border:2px solid #fff;transform:skewX(-18deg);overflow:hidden;box-shadow:0 0 14px rgba(0,0,0,.7)}
+.hp{position:relative;height:17px;background:#3a0b0b;border:2px solid #fff;transform:skewX(-18deg);overflow:hidden;box-shadow:0 0 14px rgba(0,0,0,.7)}
 .right .hp{transform:skewX(18deg)}
 .hp div{position:absolute;top:0;bottom:0}
 .left .hp div{left:0}.right .hp div{right:0}
 .hp .trail{background:#fff;opacity:.75}
 .hp .fill{background:linear-gradient(#fff27a,#f3a21b)}
 .hp .fill.low{background:linear-gradient(#ff7a7a,#d01818)}
+.hp+.hp{margin-top:3px}
+.hp .fill.b{background:linear-gradient(#8dffb0,#17b85a)}
 .row{display:flex;align-items:center;gap:8px;margin-top:6px}
 .right .row{flex-direction:row-reverse}
 .meter{flex:1;display:flex;height:11px;background:#0009;border:1px solid #fff8;transform:skewX(-18deg);overflow:hidden}
@@ -67,7 +69,7 @@ canvas{display:block}
 #result{text-align:center;font-size:28px;font-weight:900;color:#ffe45c;min-height:8px}
 .names{display:flex;gap:14px;margin:14px 0}
 .names label{flex:1;font-size:14px;color:#ccc}
-.names input{width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#1b1430;color:#fff;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
+.names input,.names select{width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#1b1430;color:#fff;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
 .btns{display:flex;gap:12px}
 .btns button{flex:1;padding:14px;font:inherit;font-size:18px;font-weight:700;border:none;border-radius:10px;cursor:pointer;color:#000;background:linear-gradient(#ffd56a,#ff9a1f);transition:transform .1s}
 .btns button:hover{transform:scale(1.04)}
@@ -97,6 +99,7 @@ body.touch .desk{display:none}
 .tb{width:var(--b);height:var(--b);border-radius:50%;border:2px solid #fff6;color:#fff;font:inherit;font-weight:900;font-size:calc(var(--b)*.24);touch-action:none;background:#0007;text-shadow:0 1px 2px #000;transition:transform .06s}
 .tb.pu{background:#2f6fe0b0}.tb.ki{background:#e0362fb0}.tb.sp{background:#2fae5cb0}.tb.ul{background:#5a2a88b0}
 .tb.ul.ready{background:linear-gradient(135deg,#ff3cac,#ffd700,#2af598);color:#000;text-shadow:none;animation:glow .35s infinite alternate}
+.tb.da{grid-column:1/-1;width:100%;height:calc(var(--b)*.6);border-radius:99px;background:#c98a12b0}
 .tb.dn{transform:scale(.86);filter:brightness(1.5)}
 
 /* ---------- Rotate overlay ---------- */
@@ -109,7 +112,7 @@ body.touch .desk{display:none}
 @media (max-height:500px){
   #hud{top:6px;gap:10px}
   .name{font-size:15px}
-  .hp{height:16px}
+  .hp{height:11px}
   #timer{font-size:28px;min-width:56px;padding:0 6px}
   #pauseBtn{font-size:11px;padding:1px 8px}
   .meter{height:8px}
@@ -135,14 +138,14 @@ body.touch .desk{display:none}
 <div id="hud">
   <div class="side left">
     <div class="name" id="n1">นักเรียน</div>
-    <div class="hp"><div class="trail" id="tr1"></div><div class="fill" id="hp1"></div></div>
+    <div class="hp"><div class="trail" id="tr1b"></div><div class="fill b" id="hp1b"></div></div><div class="hp"><div class="trail" id="tr1"></div><div class="fill" id="hp1"></div></div>
     <div class="row"><div class="meter" id="mw1"><div id="m1"></div></div><span class="rdy" id="ur1">ULT พร้อม!</span></div>
     <div class="pips" id="pip1"><i></i><i></i></div>
   </div>
-  <div class="mid"><div id="timer">60</div><button id="pauseBtn">เมนู</button></div>
+  <div class="mid"><div id="timer">99</div><button id="pauseBtn">เมนู</button></div>
   <div class="side right">
     <div class="name" id="n2">นักมวย</div>
-    <div class="hp"><div class="trail" id="tr2"></div><div class="fill" id="hp2"></div></div>
+    <div class="hp"><div class="trail" id="tr2b"></div><div class="fill b" id="hp2b"></div></div><div class="hp"><div class="trail" id="tr2"></div><div class="fill" id="hp2"></div></div>
     <div class="row"><div class="meter" id="mw2"><div id="m2"></div></div><span class="rdy" id="ur2">ULT พร้อม!</span></div>
     <div class="pips" id="pip2"><i></i><i></i></div>
   </div>
@@ -159,6 +162,7 @@ body.touch .desk{display:none}
       <button class="tb ul" data-a="ult">ULT</button>
       <button class="tb pu" data-a="punch">ต่อย</button>
       <button class="tb ki" data-a="kick">เตะ</button>
+      <button class="tb da" data-a="dash">DASH</button>
     </div>
   </div>
   <div class="pad" data-p="1">
@@ -168,6 +172,7 @@ body.touch .desk{display:none}
       <button class="tb sp" data-a="special">พิเศษ</button>
       <button class="tb ki" data-a="kick">เตะ</button>
       <button class="tb pu" data-a="punch">ต่อย</button>
+      <button class="tb da" data-a="dash">DASH</button>
     </div>
   </div>
 </div>
@@ -179,19 +184,20 @@ body.touch .desk{display:none}
   <p class="sub">นักเรียน VS นักมวยไทย</p>
   <div id="result"></div>
   <div class="names">
-    <label>ผู้เล่น 1 (นักเรียน)<input id="name1" value="นักเรียน" maxlength="14"></label>
-    <label>ผู้เล่น 2 (นักมวย)<input id="name2" value="นักมวย" maxlength="14"></label>
+    <label>ชื่อผู้เล่น 1<input id="name1" value="นักเรียน" maxlength="14"></label>
+    <label>ชื่อผู้เล่น 2<input id="name2" value="นักมวย" maxlength="14"></label>
   </div>
+  <div class="names"><label>ตัวละคร P1<select id="char1"><option value="student">นักเรียน</option><option value="boxer">นักมวยไทย</option></select></label><label>ตัวละคร P2 / CPU<select id="char2"><option value="student">นักเรียน</option><option value="boxer" selected>นักมวยไทย</option></select></label></div>
+  <div class="names"><label>ความยาก CPU<select id="level"><option value="easy">ง่าย</option><option value="normal" selected>ปกติ</option><option value="hard">ยาก</option><option value="hell">นรก (ยากสุด)</option></select></label></div>
   <div class="btns"><button id="btn2p">2 ผู้เล่น (เครื่องเดียวกัน)</button><button id="btnCpu" class="alt">เล่นกับ CPU</button></div>
   <table class="ctl desk">
-    <tr><th></th><th>P1 นักเรียน</th><th>P2 นักมวย</th></tr>
-    <tr><td>เดิน / กระโดด / การ์ด</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr>
-    <tr><td>ต่อย / เตะ</td><td>F / G</td><td>, / . (หรือ Num1 / Num2)</td></tr>
-    <tr><td>ท่าพิเศษ</td><td>H ขว้างหนังสือ</td><td>/ หรือ Num3 เข่าลอย</td></tr>
-    <tr><td>ULTIMATE</td><td>R</td><td>M หรือ Num0</td></tr>
+    <tr><th></th><th>P1</th><th>P2</th></tr>
+    <tr><td>เดิน / กระโดด</td><td>A D / W</td><td>← → / ↑</td></tr>
+    <tr><td>Dash</td><td>E</td><td>Shift ขวา / Num4</td></tr>
+    <tr><td>ต่อย / เตะ / พิเศษ</td><td>F / G / H</td><td>, / . / /</td></tr>
+    <tr><td>ULTIMATE</td><td>R</td><td>M / Num0</td></tr>
   </table>
-  <p class="tip desk">จอย: X=ต่อย A=เตะ B=ท่าพิเศษ Y/RB=ULT • Esc=เมนู • ชนะ 2 ใน 3 ยก</p>
-  <p class="tip mob">จอยซ้าย: เดิน • ดันขึ้น=กระโดด • ดึงลง=การ์ด<br>ปุ่มขวา: ต่อย / เตะ / พิเศษ / ULT • โหมด 2 คน แบ่งจอซ้าย-ขวา • ชนะ 2 ใน 3 ยก</p>
+  <p class="tip">บล็อก: เดินถอยหลัง • Perfect Block: กดถอยหลังก่อนโดนนิดเดียว<br>Dash อมตะชั่วครู่และทะลุคู่ต่อสู้ได้ • ชนะ 2 ใน 3 ยก</p>
 </div></div>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -455,6 +461,9 @@ const P={
   slam:{hipY:-.28,lhX:-.8,lkX:1.1,rhX:.4,rkX:.6,lsX:-1.25,lsZ:-.25,leX:-.05,rsX:-1.25,rsZ:.25,reX:-.05,torsoX:.55,headX:-.3},
   spinkick:{lsX:-1.0,lsZ:.6,leX:-1.2,rsX:-.4,rsZ:-.9,reX:-.5,lkX:.15,rhX:-.3,rhZ:-1.45,rkX:.05,torsoZ:.5}
 };
+P.dash={...LEGS,...GUARD,hipY:-.2,torsoX:.5,headX:-.3,lhX:-.9,lkX:1.0,rhX:.7,rkX:.5};
+const skills_dash={dur:.22,iframe:.22,speed:11,cd:.7};
+const MAXHP=200,PARRY=.16;
 const MOVES={
   student:{
     punch:{s:.08,a:.08,r:.17,dmg:6,range:1.25,hy:1.4,stun:.3,knock:2.2,wind:'s_punchW',hit:'s_punch'},
@@ -477,10 +486,11 @@ class Fighter{
   constructor(kind,idx){
     this.kind=kind;this.idx=idx;this.moves=MOVES[kind];
     this.j=buildFighter(kind,this);this.wins=0;this.meter=0;this.reset(idx?2.2:-2.2);
+    const m=new THREE.Mesh(new THREE.RingGeometry(.34,.42,32),new THREE.MeshBasicMaterial({color:idx?0xffb52e:0x38c8ff}));m.rotation.x=-Math.PI/2;m.position.y=.02;this.j.root.add(m);
   }
   idlePose(){return this.kind==='boxer'?P.b_idle:P.idle;}
   reset(x){
-    Object.assign(this,{x,y:0,vx:0,vy:0,hp:100,hpTrail:100,state:'idle',stateT:0,t:Math.random()*5,atk:null,stun:0,invuln:0,
+    Object.assign(this,{x,y:0,vx:0,vy:0,hp:MAXHP,hpTrail:MAXHP,dashCd:0,dashDir:1,backT:0,backOff:1,parryOK:false,state:'idle',stateT:0,t:Math.random()*5,atk:null,stun:0,invuln:0,
       facing:this.idx?-1:1,walkPhase:0,ultPose:null,animK:22,spinOverride:null,_k:22});
     this.cur={...this.idlePose()};
   }
@@ -503,20 +513,24 @@ class Fighter{
   update(dt,inp,opp){
     this.t+=dt;this.stateT+=dt;this.invuln=Math.max(0,this.invuln-dt);
     const grounded=this.y<=0,s=this.state;
+    this.dashCd=Math.max(0,this.dashCd-dt);
+    if(inp[this.facing>0?'left':'right']){if(!this.backT)this.parryOK=this.backOff>.2;this.backT+=dt;this.backOff=0;}else{this.backT=0;this.backOff+=dt;}
     if(s==='hit'||s==='blockstun'){this.stun-=dt;if(this.stun<=0&&grounded)this.setState('idle');}
     else if(s==='down'){this.stun-=dt;if(this.stun<=0&&grounded){this.setState('idle');this.invuln=.5;}}
     else if(s==='attack') this.updateAttack(dt,opp);
+    else if(s==='dash'){this.vx=this.dashDir*skills_dash.speed;sparks(this.x,rnd(.3,1.6),this.idx?0xffb52e:0x38c8ff,2,.4,{size:.07,g:0,life:.3});if(this.stateT>=skills_dash.dur){this.setState('idle');this.vx=0;}}
     else if(s==='ult') this.vx=0;
     else if(s==='idle'||s==='walk'||s==='block'||s==='jump'){
       if(grounded) this.facing=opp.x>=this.x?1:-1;
       if(inp.ult&&grounded&&this.meter>=100&&game.phase==='fight'&&opp.state!=='ko'){startUlt(this,opp);return;}
-      if(inp.punch||inp.kick||inp.special){
+      if(inp.dash&&grounded&&this.dashCd<=0){
+        this.dashDir=(inp.right?1:0)-(inp.left?1:0)||this.facing;this.setState('dash');this.invuln=skills_dash.iframe;this.dashCd=skills_dash.cd;sfx('whoosh');
+      }else if(inp.punch||inp.kick||inp.special){
         if(!grounded){if(inp.punch||inp.kick)this.startAttack('air');}
         else this.startAttack(inp.punch?'punch':inp.kick?'kick':'special');
       }else if(grounded){
-        if(inp.down){this.setState('block');this.vx=0;}
-        else if(inp.up){this.vy=8.6;this.vx=((inp.right?1:0)-(inp.left?1:0))*3.4;this.setState('jump');this.y=.001;}
-        else{const d=(inp.right?1:0)-(inp.left?1:0);this.vx=d*(d===this.facing?3.1:2.5);this.setState(d?'walk':'idle');if(d)this.walkPhase+=dt*11;}
+        if(inp.up){this.vy=8.6;this.vx=((inp.right?1:0)-(inp.left?1:0))*3.4;this.setState('jump');this.y=.001;}
+        else{const d=(inp.right?1:0)-(inp.left?1:0);this.vx=d*(d===this.facing?3.1:2.5);this.setState(!d?'idle':d===this.facing?'walk':'block');if(d)this.walkPhase+=dt*11;}
       }
     }
     this.vy-=25*dt;this.y+=this.vy*dt;this.x+=this.vx*dt;
@@ -533,6 +547,7 @@ class Fighter{
     let p=idle,k=22;
     switch(st){
       case 'jump':p=P.jump;break;
+      case 'dash':p=P.dash;k=34;break;
       case 'block':case 'blockstun':p=P.block;k=30;break;
       case 'hit':case 'ulted':p=P.hit;k=26;break;
       case 'down':case 'ko':p=P.ko;k=11;break;
@@ -543,7 +558,7 @@ class Fighter{
     }
     p={...p};
     if(st==='idle'||st==='walk'||st==='block'){p.hipY=(p.hipY||0)+Math.sin(this.t*(b?7:4))*(b?.03:.015);if(b)p.torsoY=(p.torsoY||0)+Math.sin(this.t*3.5)*.06;}
-    if(st==='walk'){const s=Math.sin(this.walkPhase);p.lhX+=s*.35;p.rhX-=s*.35;p.lkX+=Math.max(0,s)*.5;p.rkX+=Math.max(0,-s)*.5;}
+    if(st==='walk'||(st==='block'&&Math.abs(this.vx)>.5)){const s=Math.sin(this.walkPhase);p.lhX+=s*.35;p.rhX-=s*.35;p.lkX+=Math.max(0,s)*.5;p.rkX+=Math.max(0,-s)*.5;}
     if(st==='win')p.hipY=(p.hipY||0)+Math.abs(Math.sin(this.t*5))*.04;
     this._k=k;return p;
   }
@@ -625,6 +640,7 @@ function sfx(type){
   if(type==='hit'){noise(.15,1600,.5);tone(160,40,.2,.6);}
   else if(type==='big'){noise(.5,900,.9,'lowpass',2);tone(120,30,.5,.9);navigator.vibrate?.(60);}
   else if(type==='block'){noise(.08,3500,.35);tone(600,300,.08,.1);}
+  else if(type==='parry'){tone(1500,2400,.25,.35,'triangle');noise(.1,5000,.3);}
   else if(type==='whoosh'){noise(.18,1200,.18,'bandpass',1.5);}
   else if(type==='ult'){tone(110,880,1.5,.15,'sawtooth');noise(1.2,500,.2,'lowpass',.8);navigator.vibrate?.([30,40,30]);}
   else if(type==='bell'){tone(880,870,1.4,.3);tone(1320,1310,1.1,.15);}
@@ -644,7 +660,7 @@ function updateBooks(dt){
     const def=b.owner===p1?p2:p1,x=b.m.position.x,y=b.m.position.y;
     let dead=b.life<=0||Math.abs(x)>8;
     if(!dead&&Math.abs(x-def.x)<.38&&y>def.y+.2&&y<def.y+1.9&&!['down','ko','ulted'].includes(def.state)&&def.invuln<=0){
-      applyHit(b.owner,def,10,{knock:3,stun:.42},Math.sign(b.vx),x,y);sparks(x,y,0xffffff,16,4,{size:.04});dead=true;
+      applyHit(b.owner,def,10,{knock:3,stun:.42,proj:true},Math.sign(b.vx),x,y);sparks(x,y,0xffffff,16,4,{size:.04});dead=true;
     }
     if(dead){scene.remove(b.m);books.splice(i,1);}
   }
@@ -661,9 +677,9 @@ const rulerGlow=new THREE.Mesh(new THREE.BoxGeometry(.36,3.95,.12),new THREE.Mes
 rulerGlow.position.y=-1.9;rulerPivot.add(rulerGlow);rulerPivot.visible=false;scene.add(rulerPivot);
 
 /* ---------------- Combat ---------------- */
-const game={phase:'menu',round:1,time:60,cpu:false,hitstop:0,shake:0,slow:0,cine:null,phaseT:0,flags:{},winner:null};
+const game={phase:'menu',round:1,time:99,cpu:false,hitstop:0,shake:0,slow:0,cine:null,phaseT:0,flags:{},winner:null};
 let names=['นักเรียน','นักมวย'];
-const p1=new Fighter('student',0),p2=new Fighter('boxer',1);
+let p1=new Fighter('student',0),p2=new Fighter('boxer',1);
 p1.reset(-1.3);p2.reset(1.3);
 const nameOf=f=>f===p1?names[0]:names[1];
 
@@ -675,6 +691,13 @@ function tryHit(att,def,a){
 }
 function applyHit(att,def,dmg,a,dir,px,py){
   const blocking=(def.state==='block'||def.state==='blockstun')&&def.y<=0&&def.facing===-dir;
+  if(blocking&&def.parryOK&&def.backT>0&&def.backT<=PARRY){
+    def.parryOK=false;def.setState('idle');def.meter=Math.min(100,def.meter+15);
+    if(!a.proj){att.setState('hit');att.stateT=0;att.stun=.55;att.vx=-dir*2.5;}
+    sparks(px,py,0xffe45c,24,6,{size:.05});ringFx(px,py,0xffffff,{max:1.1,life:.25});sfx('parry');game.hitstop=.12;
+    showCenter('PERFECT!',true);setTimeout(()=>{if(centerEl.textContent==='PERFECT!')hideCenter();},600);
+    return;
+  }
   if(blocking){
     def.hp-=dmg*.12;def.setState('blockstun');def.stun=.18+(a.stun||.3)*.4;def.vx=dir*(a.knock||2)*.9;
     att.meter=Math.min(100,att.meter+2);def.meter=Math.min(100,def.meter+4);
@@ -710,7 +733,7 @@ function KO(att,def,dir){
 }
 function separate(a,b){
   const dx=b.x-a.x,min=.55;
-  if(Math.abs(dx)<min&&Math.abs(a.y-b.y)<1.3&&a.state!=='ko'&&b.state!=='ko'){
+  if(Math.abs(dx)<min&&Math.abs(a.y-b.y)<1.3&&a.state!=='ko'&&b.state!=='ko'&&a.state!=='dash'&&b.state!=='dash'){
     const s=dx===0?a.facing:Math.sign(dx),push=(min-Math.abs(dx))/2;
     a.x=clamp(a.x-s*push,-7.1,7.1);b.x=clamp(b.x+s*push,-7.1,7.1);
   }
@@ -778,11 +801,11 @@ function updateCine(dt){
 }
 
 /* ---------------- Input: keyboard / gamepad ---------------- */
-const NOI={left:false,right:false,up:false,down:false,punch:false,kick:false,special:false,ult:false};
+const NOI={left:false,right:false,up:false,down:false,punch:false,kick:false,special:false,ult:false,dash:false};
 const held=new Set(),pressed=new Set();
 const MAP=[
-  {left:['KeyA'],right:['KeyD'],up:['KeyW'],down:['KeyS'],punch:['KeyF'],kick:['KeyG'],special:['KeyH'],ult:['KeyR']},
-  {left:['ArrowLeft'],right:['ArrowRight'],up:['ArrowUp'],down:['ArrowDown'],punch:['Numpad1','Comma'],kick:['Numpad2','Period'],special:['Numpad3','Slash'],ult:['Numpad0','KeyM']}
+  {left:['KeyA'],right:['KeyD'],up:['KeyW'],down:['KeyS'],punch:['KeyF'],kick:['KeyG'],special:['KeyH'],ult:['KeyR'],dash:['KeyE']},
+  {left:['ArrowLeft'],right:['ArrowRight'],up:['ArrowUp'],down:['ArrowDown'],punch:['Numpad1','Comma'],kick:['Numpad2','Period'],special:['Numpad3','Slash'],ult:['Numpad0','KeyM'],dash:['Numpad4','ShiftRight']}
 ];
 const GAMEKEYS=new Set(MAP.flatMap(m=>Object.values(m).flat()));
 addEventListener('keydown',e=>{
@@ -819,42 +842,66 @@ document.querySelectorAll('.pad').forEach(pad=>{
 const ultBtns=[...document.querySelectorAll('.pad')].map(p=>p.querySelector('.ul'));
 
 const gpPrev=[{},{}];
+let padsOK=!!navigator.getGamepads;
+function getPads(){if(padsOK){try{return navigator.getGamepads();}catch(_){padsOK=false;}}return [];}
 function readInput(i){
   const m=MAP[i],H=k=>m[k].some(c=>held.has(c)),Pr=k=>m[k].some(c=>pressed.has(c));
-  const inp={left:H('left'),right:H('right'),down:H('down'),up:Pr('up'),punch:Pr('punch'),kick:Pr('kick'),special:Pr('special'),ult:Pr('ult')};
+  const inp={left:H('left'),right:H('right'),down:H('down'),up:Pr('up'),punch:Pr('punch'),kick:Pr('kick'),special:Pr('special'),ult:Pr('ult'),dash:Pr('dash')};
   const th=tHeld[i],tp=tPressed[i];
   inp.left||=!!th.left;inp.right||=!!th.right;inp.down||=!!th.down;
-  inp.up||=tp.has('up');inp.punch||=tp.has('punch');inp.kick||=tp.has('kick');inp.special||=tp.has('special');inp.ult||=tp.has('ult');
-  const gp=(navigator.getGamepads?navigator.getGamepads():[])[i];
+  inp.up||=tp.has('up');inp.punch||=tp.has('punch');inp.kick||=tp.has('kick');inp.special||=tp.has('special');inp.ult||=tp.has('ult');inp.dash||=tp.has('dash');
+  const gp=getPads()[i];
   if(gp){
     const prev=gpPrev[i],b=n=>!!(gp.buttons[n]&&gp.buttons[n].pressed),e=n=>b(n)&&!prev[n];
     const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
     inp.left||=ax<-.4||b(14);inp.right||=ax>.4||b(15);inp.down||=ay>.55||b(13);
     const upNow=ay<-.6||b(12);if(upNow&&!prev.up)inp.up=true;prev.up=upNow;
-    inp.punch||=e(2);inp.kick||=e(0);inp.special||=e(1);inp.ult||=e(3)||e(5);
+    inp.punch||=e(2);inp.kick||=e(0);inp.special||=e(1);inp.ult||=e(3)||e(5);inp.dash||=e(4);
     for(let n=0;n<16;n++)prev[n]=b(n);
   }
   return inp;
 }
 function clearPressed(){pressed.clear();tPressed[0].clear();tPressed[1].clear();}
 
-const ai={holdT:0,hold:null,t:0};
+const BOTS={
+  easy:{think:[.35,.6],react:.2,parry:0,block:.2,dodge:0,aggr:.45,punish:.1},
+  normal:{think:[.18,.35],react:.1,parry:.08,block:.4,dodge:.08,aggr:.65,punish:.35},
+  hard:{think:[.1,.18],react:.05,parry:.35,block:.4,dodge:.15,aggr:.85,punish:.75},
+  hell:{think:[.03,.06],react:0,parry:.85,block:.1,dodge:.05,aggr:1,punish:1}
+};
+let botLevel='normal';
+const ai={t:0,hold:0,dir:null,seen:null,plan:null,open:null};
 function aiInput(me,op,dt){
-  const inp={...NOI},dir=Math.sign(op.x-me.x)||1,dist=Math.abs(op.x-me.x),fwd=dir>0?'right':'left',back=dir>0?'left':'right';
-  ai.holdT-=dt;if(ai.holdT>0&&ai.hold){Object.assign(inp,ai.hold);return inp;}
-  ai.t-=dt;if(ai.t>0)return inp;ai.t=.1+Math.random()*.18;
-  const r=Math.random();
-  if(me.meter>=100&&dist<6&&r<.5){inp.ult=true;return inp;}
-  if(op.state==='attack'&&dist<2&&r<.45){ai.hold={down:true};ai.holdT=.35;inp.down=true;return inp;}
-  if(dist>1.5){
-    if(me.kind==='student'&&dist>3&&r<.2){inp.special=true;return inp;}
-    if(me.kind==='boxer'&&dist>2&&dist<3.2&&r<.22){inp.special=true;return inp;}
-    ai.hold={[fwd]:true};ai.holdT=.2+Math.random()*.3;inp[fwd]=true;return inp;
+  const L=BOTS[botLevel],inp={...NOI},right=op.x>=me.x,fwd=right?'right':'left',back=right?'left':'right',dist=Math.abs(op.x-me.x);
+  ai.t-=dt;ai.hold-=dt;
+  const book=books.find(b=>b.owner===op&&(me.x-b.m.position.x)*b.vx>0);
+  const a=op.state==='attack'&&!op.atk.proj&&!op.atk.hitDone&&op.atk.t<op.atk.s+op.atk.a&&dist<op.atk.range+(op.atk.dash?2:.4)?op.atk:null;
+  const threat=a||book;
+  if(threat){
+    if(ai.seen!==threat){ai.seen=threat;const r=Math.random();ai.plan=r<L.parry?'parry':r<L.parry+L.block?'block':r<L.parry+L.block+L.dodge?'dash':null;}
+    const age=a?a.t:1.5-book.life,eta=a?a.s-a.t+(a.dash?Math.max(0,dist-a.range)/7:0):(Math.abs(me.x-book.m.position.x)-.38)/10;
+    if(ai.plan&&age>=L.react){
+      if(ai.plan==='block')inp[back]=true;
+      else if(eta<=.09){if(ai.plan==='parry')inp[back]=true;else{inp.dash=true;inp[fwd]=true;}}
+      return inp;
+    }
   }
-  if(r<.38)inp.punch=true;else if(r<.62)inp.kick=true;
-  else if(r<.75){ai.hold={down:true};ai.holdT=.4;inp.down=true;}
-  else if(r<.86){ai.hold={[back]:true};ai.holdT=.3;}
-  else if(r<.93)inp.up=true;
+  const open=op.state==='hit'||(op.state==='attack'&&op.atk.t>op.atk.s+op.atk.a);
+  if(!open)ai.open=null;else if(ai.open===null)ai.open=Math.random()<L.punish;
+  if(ai.open){
+    if(me.meter>=100&&dist<6)inp.ult=true;
+    else if(dist<1.6)inp[me.state==='dash'?'punch':'kick']=true;
+    else{inp[fwd]=true;inp.dash=L.punish>.5;}
+    return inp;
+  }
+  if(ai.t>0){if(ai.hold>0&&ai.dir)inp[ai.dir]=true;return inp;}
+  ai.t=rnd(...L.think);ai.dir=null;
+  if(me.meter>=100&&dist<6&&Math.random()<L.aggr*.6)inp.ult=true;
+  else if(dist>1.5){
+    if(Math.random()<L.aggr*.2&&(me.kind==='student'?dist>3:dist>2&&dist<3.2))inp.special=true;
+    else{ai.dir=fwd;ai.hold=.3;inp[fwd]=true;}
+  }else if(Math.random()<L.aggr)inp[Math.random()<.6?'punch':'kick']=true;
+  else{ai.dir=back;ai.hold=.25;inp[back]=true;}
   return inp;
 }
 
@@ -864,7 +911,7 @@ function showCenter(t,small=false){centerEl.textContent=t;centerEl.classList.tog
 function hideCenter(){centerEl.classList.remove('show');}
 function startRound(){
   p1.reset(-2.2);p2.reset(2.2);books.forEach(b=>scene.remove(b.m));books.length=0;
-  Object.assign(game,{time:60,phase:'intro',phaseT:0,cine:null,winner:null,flags:{}});rulerPivot.visible=false;
+  Object.assign(game,{time:99,phase:'intro',phaseT:0,cine:null,winner:null,flags:{}});rulerPivot.visible=false;
 }
 function goLandscape(){
   const el=document.documentElement,fs=el.requestFullscreen||el.webkitRequestFullscreen;
@@ -873,7 +920,14 @@ function goLandscape(){
     try{const pr=fs.call(el,{navigationUI:'hide'});if(pr&&pr.then)pr.then(lock).catch(()=>{});else lock();}catch(_){lock();}
   }else lock();
 }
+function pick(f,kind,idx){
+  if(f.kind===kind)return f;
+  scene.remove(f.j.root);f.j.root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();});
+  return new Fighter(kind,idx);
+}
+[1,2].forEach(n=>$('char'+n).onchange=e=>{const i=$('name'+n);if(['นักเรียน','นักมวย'].includes(i.value))i.value=e.target.value==='boxer'?'นักมวย':'นักเรียน';});
 function begin(cpu){
+  p1=pick(p1,$('char1').value,0);p2=pick(p2,$('char2').value,1);botLevel=$('level').value;
   if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
   if(actx&&actx.state==='suspended')actx.resume();
   if(isTouch){goLandscape();touchEl.className='on '+(cpu?'solo':'duo');}
@@ -881,7 +935,7 @@ function begin(cpu){
   $('n1').textContent=names[0];$('n2').textContent=names[1]+(cpu?' (CPU)':'');
   $('ur1').textContent=isTouch?'ULT พร้อม!':'ULT พร้อม! [R]';
   $('ur2').textContent=isTouch||cpu?'ULT พร้อม!':'ULT พร้อม! [M / Num0]';
-  p1.setShirtName(names[0]);
+  p1.setShirtName(names[0]);p2.setShirtName(names[1]);
   game.cpu=cpu;p1.wins=p2.wins=0;p1.meter=p2.meter=0;game.round=1;game.slow=0;
   $('menu').style.display='none';$('hud').classList.add('on');document.activeElement?.blur();
   startRound();
@@ -959,11 +1013,12 @@ function updateLights(dt){
   if(game.cine){const f=game.cine.f;auraLight.position.set(f.x,1.1,.7);auraLight.intensity=intro?8+Math.sin(clock.elapsedTime*30)*2:auraLight.intensity*.95;}
   else auraLight.intensity*=.9;
 }
-const H={hp:[$('hp1'),$('hp2')],tr:[$('tr1'),$('tr2')],m:[$('m1'),$('m2')],mw:[$('mw1'),$('mw2')],ur:[$('ur1'),$('ur2')],pip:[$('pip1'),$('pip2')]};
+const H={hpb:[$('hp1b'),$('hp2b')],trb:[$('tr1b'),$('tr2b')],hp:[$('hp1'),$('hp2')],tr:[$('tr1'),$('tr2')],m:[$('m1'),$('m2')],mw:[$('mw1'),$('mw2')],ur:[$('ur1'),$('ur2')],pip:[$('pip1'),$('pip2')]};
 function updateHUD(dt){
   [p1,p2].forEach((p,i)=>{
     p.hpTrail=p.hpTrail>p.hp?Math.max(p.hp,p.hpTrail-dt*35):p.hp;
-    H.hp[i].style.width=p.hp+'%';H.tr[i].style.width=p.hpTrail+'%';H.hp[i].classList.toggle('low',p.hp<30);
+    const w=(v,base)=>clamp(v-base,0,100)+'%';
+    H.hp[i].style.width=w(p.hp,0);H.tr[i].style.width=w(p.hpTrail,0);H.hpb[i].style.width=w(p.hp,100);H.trb[i].style.width=w(p.hpTrail,100);H.hp[i].classList.toggle('low',p.hp<30);
     H.m[i].style.width=p.meter+'%';H.mw[i].classList.toggle('ready',p.meter>=100);H.ur[i].classList.toggle('on',p.meter>=100);
     ultBtns[i].classList.toggle('ready',p.meter>=100);
     [...H.pip[i].children].forEach((d,n)=>d.classList.toggle('on',p.wins>n));
